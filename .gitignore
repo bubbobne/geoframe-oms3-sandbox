@@ -1,0 +1,24 @@
+ ---- Eclipse ----
+.metadata/
+bin/
+tmp/
+.settings/
+*.launch
+*.log
+
+# ---- Java ----
+*.class
+
+# ---- Gradle ----
+.gradle/
+build/
+
+# Wrapper files to keep
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+!gradlew
+!gradlew.bat
+
+# ---- OS-specific ----
+.DS_Store
+Thumbs.db

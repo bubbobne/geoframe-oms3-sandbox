@@ -1,0 +1,70 @@
+apply plugin: 'java'
+apply plugin: 'eclipse'
+
+[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
+sourceCompatibility = 11
+
+if (project.hasProperty('projVersion')) {
+    project.version = project.projVersion
+} else {
+    project.version = 'na'
+}
+
+// ====================
+// FIX VARIABILI MANCANTI
+// ====================
+def prj_name = project.name
+def version_number = project.version
+// ====================
+
+
+if (project.hasProperty('projVersion')) {
+      project.version = project.projVersion
+} else {
+      project.version = 'na'
+}
+
+jar {
+
+      archiveBaseName = prj_name + "-${new Date().format('yyyy-dd-MM')}"
+      archiveVersion = version_number
+
+}
+repositories {
+
+    maven {
+
+        url 'https://repo.osgeo.org/repository/release'
+    }
+
+    maven {
+        // hatbox 1.0.b7
+        url 'https://maven.geo-solutions.it/'
+
+    }
+
+    mavenCentral() //jgt
+
+    flatDir {
+        dirs 'lib'
+    }
+}
+
+
+subprojects {
+  junitPlatformTest.dependsOn processTestResources
+}
+
+
+
+dependencies {
+
+    implementation 'org.slf4j:slf4j-api:1.7.21'
+
+    // https://mvnrepository.com/artifact/org.jgrasstools/jgt-hortonmachine
+    implementation group: 'org.hortonmachine', name: 'hm-hmachine', version: '0.10.11'
+    // https://mvnrepository.com/artifact/org.jgrasstools/jgt-jgrassgears
+    implementation group: 'org.hortonmachine', name: 'hm-gears', version: '0.10.11'
+    testImplementation 'junit:junit:4.+'
+
+  }
